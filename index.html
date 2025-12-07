@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Planner de Histórias</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <h1 class="logo">StoryPlanner</h1>
+
+      <button id="newProjectBtn" class="btn-primary">+ Novo projeto</button>
+
+      <ul id="projectList" class="project-list"></ul>
+    </aside>
+
+    <main class="main">
+      <section id="emptyState" class="empty-state">
+        <h2>Bem-vindo(a)</h2>
+        <p>Selecione um projeto à esquerda ou crie um novo para começar.</p>
+      </section>
+
+      <section id="projectView" class="project-view hidden">
+        <header class="project-header">
+          <div>
+            <h2 id="projectTitle"></h2>
+            <p id="projectGenre" class="muted"></p>
+          </div>
+          <div class="project-meta">
+            <span id="projectStatus" class="tag"></span>
+            <span id="projectProgress" class="muted"></span>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="overview">Visão Geral</button>
+          <button class="tab" data-tab="characters">Personagens</button>
+          <button class="tab" data-tab="world">Mundo / Universo</button>
+          <button class="tab" data-tab="chapters">Capítulos & Cenas</button>
+          <button class="tab" data-tab="timeline">Linha do Tempo</button>
+          <button class="tab" data-tab="notes">Notas & Ideias</button>
+        </nav>
+
+        <section class="tab-content">
+          <!-- VISÃO GERAL -->
+          <div id="tab-overview" class="tab-panel active">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Identidade do Projeto</h3>
+                <label>
+                  Título
+                  <input id="fieldTitle" type="text" />
+                </label>
+                <label>
+                  Gênero / Subgênero
+                  <input id="fieldGenre" type="text" />
+                </label>
+                <label>
+                  Público-alvo
+                  <input id="fieldAudience" type="text" />
+                </label>
+                <label>
+                  Tema principal e secundários
+                  <textarea id="fieldThemes" rows="2"></textarea>
+                </label>
+                <label>
+                  Mensagem da história / Moral
+                  <textarea id="fieldMessage" rows="2"></textarea>
+                </label>
+              </div>
+
+              <div class="card">
+                <h3>Tom, Estilo e Metas</h3>
+                <label>
+                  Tom e estilo narrativo
+                  <textarea id="fieldTone" rows="2"></textarea>
+                </label>
+                <label>
+                  Referências (livros/filmes/jogos)
+                  <textarea id="fieldRefs" rows="2"></textarea>
+                </label>
+                <div class="grid-2 compact-grid">
+                  <label>
+                    Nº capítulos (estimativa)
+                    <input id="fieldChaptersGoal" type="number" min="0" />
+                  </label>
+                  <label>
+                    Prazo (opcional)
+                    <input id="fieldDeadline" type="date" />
+                  </label>
+                </div>
+                <label>
+                  Observações gerais
+                  <textarea id="fieldNotesGeneral" rows="3"></textarea>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PERSONAGENS -->
+          <div id="tab-characters" class="tab-panel">
+            <div class="split">
+              <div class="card slim">
+                <div class="card-header">
+                  <h3>Personagens</h3>
+                  <button id="addCharacterBtn" class="btn-secondary small">
+                    + Add
+                  </button>
+                </div>
+                <ul id="characterList" class="item-list"></ul>
+              </div>
+
+              <div class="card flex-1" id="characterDetailEmpty">
+                <p class="muted">Selecione um personagem para ver/editar.</p>
+              </div>
+
+              <div class="card flex-1 hidden" id="characterDetail">
+                <h3 id="charNameHeader"></h3>
+                <div class="grid-2 compact-grid">
+                  <label>
+                    Nome
+                    <input id="charName" type="text" />
+                  </label>
+                  <label>
+                    Função narrativa
+                    <input id="charRole" type="text" placeholder="Protagonista, Antagonista..." />
+                  </label>
+                </div>
+                <label>
+                  Aparência
+                  <textarea id="charAppearance" rows="2"></textarea>
+                </label>
+                <label>
+                  Personalidade
+                  <textarea id="charPersonality" rows="2"></textarea>
+                </label>
+                <label>
+                  Objetivo externo
+                  <textarea id="charGoalExternal" rows="2"></textarea>
+                </label>
+                <label>
+                  Objetivo interno
+                  <textarea id="charGoalInternal" rows="2"></textarea>
+                </label>
+                <label>
+                  Medos / fraquezas
+                  <textarea id="charFear" rows="2"></textarea>
+                </label>
+
+                <div class="grid-2 compact-grid">
+                  <label>
+                    Arco narrativo previsto
+                    <textarea id="charArc" rows="2"></textarea>
+                  </label>
+                  <label>
+                    Relações importantes
+                    <textarea id="charRelations" rows="2" placeholder="Ex: amigo de X, rival de Y..."></textarea>
+                  </label>
+                </div>
+
+                <label>
+                  Aparição por capítulo
+                  <textarea id="charAppearances" rows="2" placeholder="Cap. 1, 3, 5..."></textarea>
+                </label>
+
+                <button id="deleteCharacterBtn" class="btn-danger small">
+                  Excluir personagem
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MUNDO -->
+          <div id="tab-world" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Contexto</h3>
+                <label>
+                  Período / contexto histórico
+                  <input id="worldPeriod" type="text" />
+                </label>
+                <label>
+                  Localização principal
+                  <input id="worldLocation" type="text" />
+                </label>
+                <label>
+                  Culturas e costumes
+                  <textarea id="worldCulture" rows="3"></textarea>
+                </label>
+                <label>
+                  Regras sociais / políticas
+                  <textarea id="worldRules" rows="3"></textarea>
+                </label>
+              </div>
+
+              <div class="card">
+                <h3>Magia / Tecnologia e Lugares</h3>
+                <label>
+                  Tecnologia ou magia
+                  <textarea id="worldMagicTech" rows="3"></textarea>
+                </label>
+                <label>
+                  Pontos de interesse (lugares-chave)
+                  <textarea id="worldPlaces" rows="3"></textarea>
+                </label>
+                <label>
+                  Eventos importantes do passado
+                  <textarea id="worldEvents" rows="3"></textarea>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAPÍTULOS & CENAS -->
+          <div id="tab-chapters" class="tab-panel">
+            <div class="card">
+              <div class="card-header">
+                <h3>Capítulos</h3>
+                <button id="addChapterBtn" class="btn-secondary small">
+                  + Add capítulo
+                </button>
+              </div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Objetivo narrativo</th>
+                    <th>Conflito</th>
+                    <th>Personagens</th>
+                    <th>Local</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="chapterTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LINHA DO TEMPO -->
+          <div id="tab-timeline" class="tab-panel">
+            <div class="card">
+              <div class="card-header">
+                <h3>Linha do Tempo</h3>
+                <button id="addEventBtn" class="btn-secondary small">
+                  + Add evento
+                </button>
+              </div>
+              <ul id="timelineList" class="timeline-list"></ul>
+            </div>
+          </div>
+
+          <!-- NOTAS & IDEIAS -->
+          <div id="tab-notes" class="tab-panel">
+            <div class="card">
+              <h3>Notas e Brain Dump</h3>
+              <textarea id="notesBrainDump" rows="12" placeholder="Joga aqui diálogos avulsos, ideias de cenas, coisas que não quer perder..."></textarea>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
