@@ -37,8 +37,27 @@ function loadState() {
       tone: "",
       refs: "",
       chaptersGoal: "",
+      chapterLength: "",
       deadline: "",
       notesGeneral: "",
+      concept: "",
+      act1: "",
+      act2: "",
+      act3: "",
+      inciting: "",
+      twist1: "",
+      midpoint: "",
+      twist2: "",
+      climax: "",
+      resolution: "",
+      hooks: "",
+      reminders: "",
+      mysteries: "",
+      rulesToKeep: "",
+      narrator: "",
+      vocabulary: "",
+      rhythm: "",
+      styleNotes: "",
     },
     world: {
       period: "",
@@ -118,8 +137,27 @@ function fillOverview(project) {
   document.getElementById("fieldTone").value = o.tone || "";
   document.getElementById("fieldRefs").value = o.refs || "";
   document.getElementById("fieldChaptersGoal").value = o.chaptersGoal || "";
+  document.getElementById("fieldChapterLength").value = o.chapterLength || "";
   document.getElementById("fieldDeadline").value = o.deadline || "";
   document.getElementById("fieldNotesGeneral").value = o.notesGeneral || "";
+  document.getElementById("fieldConcept").value = o.concept || "";
+  document.getElementById("fieldAct1").value = o.act1 || "";
+  document.getElementById("fieldAct2").value = o.act2 || "";
+  document.getElementById("fieldAct3").value = o.act3 || "";
+  document.getElementById("fieldInciting").value = o.inciting || "";
+  document.getElementById("fieldTwist1").value = o.twist1 || "";
+  document.getElementById("fieldMidpoint").value = o.midpoint || "";
+  document.getElementById("fieldTwist2").value = o.twist2 || "";
+  document.getElementById("fieldClimax").value = o.climax || "";
+  document.getElementById("fieldResolution").value = o.resolution || "";
+  document.getElementById("fieldHooks").value = o.hooks || "";
+  document.getElementById("fieldReminders").value = o.reminders || "";
+  document.getElementById("fieldMysteries").value = o.mysteries || "";
+  document.getElementById("fieldRulesToKeep").value = o.rulesToKeep || "";
+  document.getElementById("fieldNarrator").value = o.narrator || "";
+  document.getElementById("fieldVocabulary").value = o.vocabulary || "";
+  document.getElementById("fieldRhythm").value = o.rhythm || "";
+  document.getElementById("fieldStyleNotes").value = o.styleNotes || "";
 }
 
 function fillWorld(project) {
@@ -316,8 +354,27 @@ function setupOverviewBindings() {
     ["fieldTone", "tone"],
     ["fieldRefs", "refs"],
     ["fieldChaptersGoal", "chaptersGoal"],
+    ["fieldChapterLength", "chapterLength"],
     ["fieldDeadline", "deadline"],
     ["fieldNotesGeneral", "notesGeneral"],
+    ["fieldConcept", "concept"],
+    ["fieldAct1", "act1"],
+    ["fieldAct2", "act2"],
+    ["fieldAct3", "act3"],
+    ["fieldInciting", "inciting"],
+    ["fieldTwist1", "twist1"],
+    ["fieldMidpoint", "midpoint"],
+    ["fieldTwist2", "twist2"],
+    ["fieldClimax", "climax"],
+    ["fieldResolution", "resolution"],
+    ["fieldHooks", "hooks"],
+    ["fieldReminders", "reminders"],
+    ["fieldMysteries", "mysteries"],
+    ["fieldRulesToKeep", "rulesToKeep"],
+    ["fieldNarrator", "narrator"],
+    ["fieldVocabulary", "vocabulary"],
+    ["fieldRhythm", "rhythm"],
+    ["fieldStyleNotes", "styleNotes"],
   ];
 
   map.forEach(([fieldId, key]) => {
@@ -505,8 +562,27 @@ function setupProjectsActions() {
         tone: "",
         refs: "",
         chaptersGoal: "",
+        chapterLength: "",
         deadline: "",
         notesGeneral: "",
+        concept: "",
+        act1: "",
+        act2: "",
+        act3: "",
+        inciting: "",
+        twist1: "",
+        midpoint: "",
+        twist2: "",
+        climax: "",
+        resolution: "",
+        hooks: "",
+        reminders: "",
+        mysteries: "",
+        rulesToKeep: "",
+        narrator: "",
+        vocabulary: "",
+        rhythm: "",
+        styleNotes: "",
       },
       world: {
         period: "",
